@@ -14,6 +14,7 @@ define( 'PAWSTRIDE_THEME_URI', get_template_directory_uri() );
 require_once PAWSTRIDE_THEME_DIR . '/inc/theme-setup.php';
 require_once PAWSTRIDE_THEME_DIR . '/inc/custom-post-types.php';
 require_once PAWSTRIDE_THEME_DIR . '/blocks/register-blocks.php';
+require_once PAWSTRIDE_THEME_DIR . '/inc/demo-content.php';
 
 /**
  * Theme setup hooks.

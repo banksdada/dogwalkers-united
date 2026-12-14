@@ -1,0 +1,51 @@
+{
+  "dog_walkers": [
+    {
+      "title": "Maya R.",
+      "content": "Lead walker with 8 years of experience. Canine first-aid certified. Golden retrievers are her specialty.",
+      "meta": { "walker_experience": "8 years", "walker_specialty": "Golden retrievers", "walker_certified": "1" }
+    },
+    {
+      "title": "Darius K.",
+      "content": "Senior walker. Runs group packs and trail walks across the borough every weekday.",
+      "meta": { "walker_experience": "5 years", "walker_specialty": "Group packs", "walker_certified": "1" }
+    },
+    {
+      "title": "Lena T.",
+      "content": "Puppy socialisation expert with a calm, patient approach to every walk.",
+      "meta": { "walker_experience": "3 years", "walker_specialty": "Puppies", "walker_certified": "0" }
+    },
+    {
+      "title": "Omar S.",
+      "content": "Reliable and energetic. Specialises in high-energy breeds that need longer walks.",
+      "meta": { "walker_experience": "6 years", "walker_specialty": "High-energy breeds", "walker_certified": "1" }
+    },
+    {
+      "title": "Fiona C.",
+      "content": "Gentle walker perfect for senior dogs and nervous pups who need extra patience.",
+      "meta": { "walker_experience": "7 years", "walker_specialty": "Senior dogs", "walker_certified": "1" }
+    }
+  ],
+  "walking_routes": [
+    {
+      "title": "Bexleyheath Park Loop",
+      "content": "A gentle 3.2 km loop through Bexleyheath Park with plenty of shade and water stations.",
+      "meta": { "route_distance": "3.2 km", "route_duration": "38 min", "route_difficulty": "Easy", "route_lat": "51.448", "route_lng": "0.042" }
+    },
+    {
+      "title": "Danson Woods Trail",
+      "content": "Wooded trail through Danson Park. Great for sniffing and off-lead practice in fenced areas.",
+      "meta": { "route_distance": "2.1 km", "route_duration": "26 min", "route_difficulty": "Easy", "route_lat": "51.462", "route_lng": "0.071" }
+    },
+    {
+      "title": "Hall Place Gardens",
+      "content": "Historic gardens with wide paths. Ideal for senior dogs and relaxed morning strolls.",
+      "meta": { "route_distance": "1.8 km", "route_duration": "22 min", "route_difficulty": "Easy", "route_lat": "51.438", "route_lng": "0.028" }
+    },
+    {
+      "title": "Lesnes Abbey Woods",
+      "content": "Ancient woodland with varied terrain. Best for active dogs that love to explore.",
+      "meta": { "route_distance": "4.5 km", "route_duration": "52 min", "route_difficulty": "Moderate", "route_lat": "51.455", "route_lng": "0.132" }
+    }
+  ]
+}
