@@ -71,20 +71,35 @@ function pawstride_customizer( $wp_customize ) {
  */
 add_action( 'wp_enqueue_scripts', 'pawstride_assets' );
 function pawstride_assets() {
-	wp_enqueue_style( 'pawstride-core', PAWSTRIDE_THEME_URI . '/assets/css/microsite.css', array(), '1.0.0' );
-	wp_enqueue_style( 'pawstride-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,700&family=Spline+Sans+Mono:wght@400;600&display=swap', array(), '1.0.0' );
+	wp_enqueue_style( 'pawstride-core', PAWSTRIDE_THEME_URI . '/assets/css/microsite.css', array(), '1.0.4' );
+	wp_enqueue_style( 'pawstride-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,700&family=Spline+Sans+Mono:wght@400;600&display=swap', array(), '1.0.4' );
 
 	// Leaflet (map) — loaded where the route-map block is present.
 	wp_enqueue_style( 'leaflet-css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', array(), '1.9.4' );
 	wp_enqueue_script( 'leaflet-js', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', array(), '1.9.4', true );
 
-	wp_enqueue_script( 'pawstride-main', PAWSTRIDE_THEME_URI . '/assets/js/microsite.js', array( 'leaflet-js' ), '1.0.0', true );
+	wp_enqueue_script( 'pawstride-main', PAWSTRIDE_THEME_URI . '/assets/js/microsite.js', array( 'leaflet-js' ), '1.0.4', true );
 
 	wp_localize_script( 'pawstride-main', 'pawstride', array(
 		'mapTiles'      => esc_url_raw( get_theme_mod( 'pawstride_map_tiles', 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' ) ),
 		'heroVideoUrl'  => esc_url_raw( get_theme_mod( 'pawstride_hero_video', '' ) ),
 		'nonce'         => wp_create_nonce( 'wp_rest' ),
 	) );
+}
+
+/**
+ * Enqueue editor-side block registration so the blocks appear in the
+ * Gutenberg inserter (server registration alone is not enough).
+ */
+add_action( 'enqueue_block_editor_assets', 'pawstride_block_editor_assets' );
+function pawstride_block_editor_assets() {
+	wp_enqueue_script(
+		'pawstride-blocks-editor',
+		PAWSTRIDE_THEME_URI . '/assets/js/blocks-editor.js',
+		array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element' ),
+		'1.0.4',
+		true
+	);
 }
 
 /**

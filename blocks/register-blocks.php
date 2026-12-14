@@ -23,9 +23,17 @@ function pawstride_register_blocks() {
 	);
 
 	foreach ( $blocks as $block ) {
-		register_block_type( $block, array(
+		$args = array(
 			'render_callback' => 'pawstride_render_' . str_replace( array( '/', '-' ), '_', $block ),
-		) );
+		);
+		if ( 'pawstride/hero-video' === $block ) {
+			$args['attributes'] = array(
+				'videoUrl' => array( 'type' => 'string', 'default' => '' ),
+				'title'    => array( 'type' => 'string', 'default' => '' ),
+				'subtitle' => array( 'type' => 'string', 'default' => '' ),
+			);
+		}
+		register_block_type( $block, $args );
 	}
 }
 
