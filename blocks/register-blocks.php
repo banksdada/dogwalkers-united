@@ -40,12 +40,19 @@ function pawstride_register_blocks() {
 /** Hero video block render. */
 function pawstride_render_pawstride_hero_video( $attributes ) {
 	$video = esc_url( $attributes['videoUrl'] ?? '' );
-	$title = esc_html( $attributes['title'] ?? 'Every walk tells a story' );
+	if ( '' === $video ) {
+		// Placeholder demo video — replace with your own footage via the block settings.
+		$video = 'https://media.w3.org/2010/05/sintel/trailer.mp4';
+	}
+	$title = esc_html( $attributes['title'] ?: 'Every walk tells a story' );
 	$subtitle = esc_html( $attributes['subtitle'] ?? '' );
+	if ( '' === $subtitle ) {
+		$subtitle = 'Trusted local walkers, mapped routes and photo updates after every walk.';
+	}
 	ob_start(); ?>
-	<section class="paw-hero">
+	<section class="paw-hero" id="home">
 		<?php if ( $video ) : ?>
-			<video class="paw-hero-video" autoplay loop muted playsinline>
+			<video class="paw-hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?w=1600&amp;q=80">
 				<source src="<?php echo $video; ?>" type="video/mp4">
 			</video>
 		<?php endif; ?>
@@ -68,15 +75,25 @@ function pawstride_render_pawstride_hero_video( $attributes ) {
 /** Moving marquee block render. */
 function pawstride_render_pawstride_moving_marquee( $attributes ) {
 	ob_start(); ?>
-	<section class="paw-marquee-wrap">
+	<section class="paw-marquee-wrap" id="walkers">
 		<div class="paw-container">
 			<p class="paw-eyebrow">Our team, on the move</p>
 			<div class="paw-marquee-track">
-				<?php for ( $i = 1; $i <= 6; $i++ ) : ?>
+				<?php
+				$marquee_images = array(
+					array( 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=800&q=80', 'Pug puppy resting after a walk' ),
+					array( 'https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=800&q=80', 'Puppy walking on grass' ),
+					array( 'https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?w=800&q=80', 'Dog running on the beach' ),
+					array( 'https://images.unsplash.com/photo-1558788353-f76d92427f16?w=800&q=80', 'Golden retriever smiling' ),
+					array( 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&q=80', 'Puppy out on a walk' ),
+					array( 'https://images.unsplash.com/photo-1477884213360-7e9d7dcc1e48?w=800&q=80', 'Dog exploring outdoors' ),
+				);
+				foreach ( $marquee_images as $marquee_image ) :
+					?>
 					<div class="paw-marquee-item">
-						<img src="https://images.unsplash.com/photo-1548192641-ce94ede6143a?w=800&amp;q=80" alt="Walker with dog" loading="lazy">
+						<img src="<?php echo esc_url( $marquee_image[0] ); ?>" alt="<?php echo esc_attr( $marquee_image[1] ); ?>" loading="lazy">
 					</div>
-				<?php endfor; ?>
+				<?php endforeach; ?>
 			</div>
 		</div>
 	</section>
@@ -86,7 +103,7 @@ function pawstride_render_pawstride_moving_marquee( $attributes ) {
 /** Route map block render. */
 function pawstride_render_pawstride_route_map( $attributes ) {
 	ob_start(); ?>
-	<section class="paw-section">
+	<section class="paw-section" id="routes">
 		<div class="paw-container">
 			<p class="paw-eyebrow">Walking routes</p>
 			<h2 class="paw-title paw-title--serif" style="font-size:clamp(1.8rem,3vw,2.6rem);">Mapped for safety</h2>
@@ -100,7 +117,7 @@ function pawstride_render_pawstride_route_map( $attributes ) {
 /** Stats dashboard block render. */
 function pawstride_render_pawstride_stats_dashboard( $attributes ) {
 	ob_start(); ?>
-	<section class="paw-section paw-section--ink">
+	<section class="paw-section paw-section--ink" id="stats">
 		<div class="paw-container">
 			<p class="paw-eyebrow">By the numbers</p>
 			<h2 class="paw-title paw-title--serif" style="font-size:clamp(1.8rem,3vw,2.8rem);">Our impact</h2>
