@@ -82,9 +82,16 @@
 				[51.438, 0.028, 'Hall Place Gardens', '1.8 km • 22 min • Easy']
 			];
 		var bounds = [];
+		var markerIcon = L.divIcon({
+			className: '',
+			html: '<div class="paw-map-pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5" ry="4"/><circle cx="5" cy="10.5" r="2"/><circle cx="9" cy="6.5" r="2.2"/><circle cx="15" cy="6.5" r="2.2"/><circle cx="19" cy="10.5" r="2"/></svg></div>',
+			iconSize: [32, 32],
+			iconAnchor: [16, 30],
+			popupAnchor: [0, -28]
+		});
 		items.forEach(function (r) {
 			if (!r[0] || !r[1]) { return; }
-			L.marker([r[0], r[1]]).addTo(map)
+			L.marker([r[0], r[1]], { icon: markerIcon, title: r[2], keyboard: true }).addTo(map)
 				.bindPopup('<b>' + escapeHtml(r[2]) + '</b><br>' + escapeHtml(r[3]));
 			bounds.push([r[0], r[1]]);
 		});

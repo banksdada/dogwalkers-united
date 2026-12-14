@@ -20,6 +20,7 @@ function pawstride_register_blocks() {
 		'pawstride/route-map',
 		'pawstride/stats-dashboard',
 		'pawstride/cartoon-illustrations',
+		'pawstride/join-cta',
 	);
 
 	foreach ( $blocks as $block ) {
@@ -146,6 +147,20 @@ function pawstride_render_pawstride_cartoon_illustrations( $attributes ) {
 			<p class="paw-eyebrow">Premium details</p>
 			<h2 class="paw-title paw-title--serif" style="font-size:clamp(1.8rem,3vw,2.6rem);">Every little detail matters</h2>
 			<p class="paw-subtitle" style="margin-top:1rem;">Vet-checked walkers, route maps and photo updates after every stroll &mdash; professional standards for dog walking.</p>
+		</div>
+	</section>
+	<?php return ob_get_clean();
+}
+
+/** Join CTA block render (target for the Join menu link). */
+function pawstride_render_pawstride_join_cta( $attributes ) {
+	ob_start(); ?>
+	<section class="paw-section paw-join" id="join">
+		<div class="paw-container" style="max-width:760px;text-align:center;">
+			<p class="paw-eyebrow">Join Pawstride</p>
+			<h2 class="paw-title paw-title--serif" style="font-size:clamp(1.8rem,3vw,2.8rem);color:#faf7f2;">Become a dog walker</h2>
+			<p class="paw-subtitle" style="margin:1rem auto 2rem;">Love dogs and the outdoors? Join our vetted walker team, pick up walks near you and get paid to explore.</p>
+			<a class="paw-btn paw-btn--gold" href="mailto:hello@pawstride.example"><?php esc_html_e( 'Email us to apply', 'pawstride' ); ?></a>
 		</div>
 	</section>
 	<?php return ob_get_clean();

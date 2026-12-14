@@ -4,7 +4,7 @@ Theme URI: https://webawesome.co.uk
 Author: webawesome.co.uk (Banks Dada)
 Author URI: https://webawesome.co.uk
 Description: Premium dog walkers association microsite theme built on the Magic UI design system. Cinematic video, moving images, interactive maps, animated dashboards, graphics and cartoon layers.
-Version: 1.0.6
+Version: 1.0.7
 Requires at least: 6.5
 Requires PHP: 7.4
 License: MIT
@@ -387,6 +387,11 @@ img { max-width: 100%; display: block; }
 .paw-bento__value { font-family: var(--paw-font-serif); font-size: 1.4rem; font-weight: 700; color: var(--paw-ink); }
 
 /* ── Map ── */
+/* Map pins (inline SVG divIcons — no image files to break) */
+.paw-map-pin { width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--paw-gold); display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.35); border: 2px solid #fff; }
+.paw-map-pin svg { transform: rotate(45deg); }
+.paw-join { background: var(--paw-ink); color: var(--paw-paper); text-align: center; }
+.paw-join .paw-subtitle { color: rgba(250,247,242,0.8); }
 .paw-map-wrap {
   position: relative; border-radius: var(--paw-radius);
   overflow: hidden; border: 1px solid var(--paw-stone); box-shadow: var(--paw-shadow);

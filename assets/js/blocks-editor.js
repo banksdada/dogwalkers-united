@@ -80,4 +80,5 @@
 	simple('Stats Dashboard', { slug: 'stats-dashboard', dashicon: 'chart-bar' }, 'Animated numbers and stats. Preview shows on the published page.');
 	simple('Route Map', { slug: 'route-map', dashicon: 'location' }, 'Interactive walking-route map. Preview shows on the published page.');
 	simple('Cartoon Illustrations', { slug: 'cartoon-illustrations', dashicon: 'smiley' }, 'Paw, bone and leash illustrations. Preview shows on the published page.');
+	simple('Join CTA', { slug: 'join-cta', dashicon: 'heart' }, 'Become a walker call-to-action (menu Join link target). Preview shows on the published page.');
 })();

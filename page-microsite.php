@@ -29,6 +29,7 @@ get_header();
 			echo pawstride_render_pawstride_stats_dashboard( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo pawstride_render_pawstride_route_map( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo pawstride_render_pawstride_cartoon_illustrations( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo pawstride_render_pawstride_join_cta( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		endif;
 	endwhile;
 	?>
