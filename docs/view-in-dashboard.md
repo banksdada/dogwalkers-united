@@ -20,7 +20,7 @@ Or download the ZIP from GitHub → Code → Download ZIP, then upload via **App
 
 ## 3. (Optional) Import filler/demo content
 
-The theme includes `demo-content.json` with 5 sample dog walkers and 4 sample walking routes. It does **not** import automatically on production.
+The theme includes `demo-content.json` with 10 sample dog walkers, 10 sample dogs and 10 sample walking routes. It does **not** import automatically on production.
 
 To import on staging, add this to your `wp-config.php` (above `/* That's all, stop editing! */`):
 
@@ -28,7 +28,7 @@ To import on staging, add this to your `wp-config.php` (above `/* That's all, st
 define( 'PAWSTRIDE_DEMO_CONTENT', true );
 ```
 
-Then load any admin page. The walkers and routes will be created once, and a flag (`pawstride_demo_content_imported`) prevents re-imports.
+Then load any admin page. The walkers, dogs and routes will be created once (items with the same title are skipped if re-run), and a flag (`pawstride_demo_content_imported_v2`) prevents re-imports.
 
 Remove the line from `wp-config.php` after importing if you don't want the importer active.
 
@@ -61,8 +61,9 @@ Visit your site — you'll see the full microsite with all features.
 
 ## What you'll see in the dashboard
 
-- **Posts → Dog Walkers** — sample walker profiles (after demo import)
-- **Posts → Walking Routes** — sample routes with distances/durations (after demo import)
+- **Posts → Dog Walkers** — 10 sample walker profiles (after demo import)
+- **Posts → Dogs** — 10 sample dogs, each linked to a walker (after demo import)
+- **Posts → Walking Routes** — 10 sample routes with distances/durations (after demo import)
 - **Appearance → Customize → Pawstride Brand** — accent colour + map tile URL
 - **Appearance → Editor** — the microsite page with all blocks
 

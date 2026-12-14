@@ -18,7 +18,7 @@ if ( ! defined( 'PAWSTRIDE_DEMO_CONTENT' ) || ! PAWSTRIDE_DEMO_CONTENT ) {
 
 add_action( 'admin_init', 'pawstride_maybe_import_demo_content' );
 function pawstride_maybe_import_demo_content() {
-	if ( get_option( 'pawstride_demo_content_imported', false ) ) {
+	if ( get_option( 'pawstride_demo_content_imported_v2', false ) ) {
 		return;
 	}
 
@@ -37,6 +37,16 @@ function pawstride_maybe_import_demo_content() {
 			continue;
 		}
 		foreach ( $items as $item ) {
+			// Skip items already imported (safe to re-run after theme updates).
+			$existing = get_posts( array(
+				'post_type'      => $post_type,
+				'title'          => $item['title'],
+				'posts_per_page' => 1,
+				'post_status'    => 'any',
+			) );
+			if ( $existing ) {
+				continue;
+			}
 			$post_id = wp_insert_post( array(
 				'post_type'   => $post_type,
 				'post_title'  => $item['title'],
@@ -51,5 +61,5 @@ function pawstride_maybe_import_demo_content() {
 		}
 	}
 
-	update_option( 'pawstride_demo_content_imported', true );
+	update_option( 'pawstride_demo_content_imported_v2', true );
 }

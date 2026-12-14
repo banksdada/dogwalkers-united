@@ -9,7 +9,7 @@ Premium dog walkers association microsite theme built on the Magic UI design sys
 - `inc/theme-setup.php` — theme supports & nav menus
 - `inc/custom-post-types.php` — `dog_walker` and `walking_route` CPTs
 - `inc/demo-content.php` — optional demo-content importer (guarded by `PAWSTRIDE_DEMO_CONTENT`)
-- `demo-content.json` — 5 sample dog walkers + 4 sample walking routes (filler content)
+- `demo-content.json` — 10 sample dog walkers + 10 sample dogs + 10 sample walking routes (filler content)
 - `blocks/register-blocks.php` — Gutenberg blocks: hero-video, moving-marquee, route-map, stats-dashboard, cartoon-illustrations
 - `templates/page-microsite.php` — full-width microsite page template
 - `header.php`, `footer.php`

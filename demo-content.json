@@ -1,51 +1,38 @@
 {
-  "dog_walkers": [
-    {
-      "title": "Maya R.",
-      "content": "Lead walker with 8 years of experience. Canine first-aid certified. Golden retrievers are her specialty.",
-      "meta": { "walker_experience": "8 years", "walker_specialty": "Golden retrievers", "walker_certified": "1" }
-    },
-    {
-      "title": "Darius K.",
-      "content": "Senior walker. Runs group packs and trail walks across the borough every weekday.",
-      "meta": { "walker_experience": "5 years", "walker_specialty": "Group packs", "walker_certified": "1" }
-    },
-    {
-      "title": "Lena T.",
-      "content": "Puppy socialisation expert with a calm, patient approach to every walk.",
-      "meta": { "walker_experience": "3 years", "walker_specialty": "Puppies", "walker_certified": "0" }
-    },
-    {
-      "title": "Omar S.",
-      "content": "Reliable and energetic. Specialises in high-energy breeds that need longer walks.",
-      "meta": { "walker_experience": "6 years", "walker_specialty": "High-energy breeds", "walker_certified": "1" }
-    },
-    {
-      "title": "Fiona C.",
-      "content": "Gentle walker perfect for senior dogs and nervous pups who need extra patience.",
-      "meta": { "walker_experience": "7 years", "walker_specialty": "Senior dogs", "walker_certified": "1" }
-    }
+  "dog_walker": [
+    { "title": "Maya R.", "content": "Lead walker with 8 years of experience. Canine first-aid certified. Golden retrievers are her specialty.", "meta": { "walker_experience": "8 years", "walker_specialty": "Golden retrievers", "walker_certified": "1" } },
+    { "title": "Darius K.", "content": "Senior walker. Runs group packs and trail walks across the borough every weekday.", "meta": { "walker_experience": "5 years", "walker_specialty": "Group packs", "walker_certified": "1" } },
+    { "title": "Lena T.", "content": "Puppy socialisation expert with a calm, patient approach to every walk.", "meta": { "walker_experience": "3 years", "walker_specialty": "Puppies", "walker_certified": "0" } },
+    { "title": "Omar S.", "content": "Reliable and energetic. Specialises in high-energy breeds that need longer walks.", "meta": { "walker_experience": "6 years", "walker_specialty": "High-energy breeds", "walker_certified": "1" } },
+    { "title": "Fiona C.", "content": "Gentle walker perfect for senior dogs and nervous pups who need extra patience.", "meta": { "walker_experience": "7 years", "walker_specialty": "Senior dogs", "walker_certified": "1" } },
+    { "title": "Tom H.", "content": "Active walker who loves long country loops and energetic breeds that need a proper run.", "meta": { "walker_experience": "4 years", "walker_specialty": "Energetic breeds", "walker_certified": "1" } },
+    { "title": "Priya S.", "content": "Calm, reliable walker. Great with small dogs and first-time walkers who need gentle introductions.", "meta": { "walker_experience": "3 years", "walker_specialty": "Small dogs", "walker_certified": "1" } },
+    { "title": "Jack M.", "content": "Weekend trail specialist. Leads the Saturday group pack through Lesnes Abbey woods.", "meta": { "walker_experience": "5 years", "walker_specialty": "Group packs", "walker_certified": "0" } },
+    { "title": "Grace O.", "content": "Patient walker for senior and rescue dogs. Follows vet guidance and medication routines.", "meta": { "walker_experience": "9 years", "walker_specialty": "Senior & rescue dogs", "walker_certified": "1" } },
+    { "title": "Sam W.", "content": "Friendly local walker covering Bexleyheath weekday lunch walks for working owners.", "meta": { "walker_experience": "2 years", "walker_specialty": "Lunch walks", "walker_certified": "0" } }
   ],
-  "walking_routes": [
-    {
-      "title": "Bexleyheath Park Loop",
-      "content": "A gentle 3.2 km loop through Bexleyheath Park with plenty of shade and water stations.",
-      "meta": { "route_distance": "3.2 km", "route_duration": "38 min", "route_difficulty": "Easy", "route_lat": "51.448", "route_lng": "0.042" }
-    },
-    {
-      "title": "Danson Woods Trail",
-      "content": "Wooded trail through Danson Park. Great for sniffing and off-lead practice in fenced areas.",
-      "meta": { "route_distance": "2.1 km", "route_duration": "26 min", "route_difficulty": "Easy", "route_lat": "51.462", "route_lng": "0.071" }
-    },
-    {
-      "title": "Hall Place Gardens",
-      "content": "Historic gardens with wide paths. Ideal for senior dogs and relaxed morning strolls.",
-      "meta": { "route_distance": "1.8 km", "route_duration": "22 min", "route_difficulty": "Easy", "route_lat": "51.438", "route_lng": "0.028" }
-    },
-    {
-      "title": "Lesnes Abbey Woods",
-      "content": "Ancient woodland with varied terrain. Best for active dogs that love to explore.",
-      "meta": { "route_distance": "4.5 km", "route_duration": "52 min", "route_difficulty": "Moderate", "route_lat": "51.455", "route_lng": "0.132" }
-    }
+  "dog": [
+    { "title": "Milo", "content": "Friendly golden retriever who loves Danson Park and tennis balls.", "meta": { "dog_breed": "Golden Retriever", "dog_age": "3 years", "dog_size": "Large", "dog_temperament": "Friendly", "dog_walker": "Maya R." } },
+    { "title": "Bella", "content": "Nervous cockapoo puppy learning confidence on short, quiet walks.", "meta": { "dog_breed": "Cockapoo", "dog_age": "8 months", "dog_size": "Medium", "dog_temperament": "Anxious", "dog_walker": "Lena T." } },
+    { "title": "Rocky", "content": "Loyal staffie who needs long, structured walks and plenty of training games.", "meta": { "dog_breed": "Staffordshire Bull Terrier", "dog_age": "4 years", "dog_size": "Large", "dog_temperament": "Loyal", "dog_walker": "Omar S." } },
+    { "title": "Daisy", "content": "Gentle labrador who enjoys slow meadow walks and riverside sniffing.", "meta": { "dog_breed": "Labrador Retriever", "dog_age": "5 years", "dog_size": "Large", "dog_temperament": "Gentle", "dog_walker": "Fiona C." } },
+    { "title": "Coco", "content": "Tiny dachshund with a big personality. Short walks, big adventures.", "meta": { "dog_breed": "Miniature Dachshund", "dog_age": "1 year", "dog_size": "Small", "dog_temperament": "Nervous", "dog_walker": "Priya S." } },
+    { "title": "Max", "content": "Confident German Shepherd who thrives on training walks and trail routes.", "meta": { "dog_breed": "German Shepherd", "dog_age": "6 years", "dog_size": "Large", "dog_temperament": "Protective", "dog_walker": "Darius K." } },
+    { "title": "Ruby", "content": "High-energy border collie who needs puzzles, running and herding games.", "meta": { "dog_breed": "Border Collie", "dog_age": "2 years", "dog_size": "Medium", "dog_temperament": "Energetic", "dog_walker": "Tom H." } },
+    { "title": "Archie", "content": "Calm French bulldog who prefers short strolls and cafe stops.", "meta": { "dog_breed": "French Bulldog", "dog_age": "3 years", "dog_size": "Medium", "dog_temperament": "Calm", "dog_walker": "Sam W." } },
+    { "title": "Willow", "content": "Sweet greyhound rescue who loves slow woodland walks and sofa naps after.", "meta": { "dog_breed": "Greyhound", "dog_age": "4 years", "dog_size": "Large", "dog_temperament": "Gentle", "dog_walker": "Grace O." } },
+    { "title": "Teddy", "content": "Playful cavapoo puppy who makes friends with every dog in the park.", "meta": { "dog_breed": "Cavapoo", "dog_age": "1 year", "dog_size": "Small", "dog_temperament": "Playful", "dog_walker": "Jack M." } }
+  ],
+  "walking_route": [
+    { "title": "Bexleyheath Park Loop", "content": "A gentle 3.2 km loop through Bexleyheath Park with plenty of shade and water stations.", "meta": { "route_distance": "3.2 km", "route_duration": "38 min", "route_difficulty": "Easy", "route_lat": "51.448", "route_lng": "0.042" } },
+    { "title": "Danson Woods Trail", "content": "Wooded trail through Danson Park. Great for sniffing and off-lead practice in fenced areas.", "meta": { "route_distance": "2.1 km", "route_duration": "26 min", "route_difficulty": "Easy", "route_lat": "51.462", "route_lng": "0.071" } },
+    { "title": "Hall Place Gardens", "content": "Historic gardens with wide paths. Ideal for senior dogs and relaxed morning strolls.", "meta": { "route_distance": "1.8 km", "route_duration": "22 min", "route_difficulty": "Easy", "route_lat": "51.438", "route_lng": "0.028" } },
+    { "title": "Lesnes Abbey Woods", "content": "Ancient woodland with varied terrain. Best for active dogs that love to explore.", "meta": { "route_distance": "4.5 km", "route_duration": "52 min", "route_difficulty": "Moderate", "route_lat": "51.455", "route_lng": "0.132" } },
+    { "title": "Danson Park Lake Loop", "content": "Flat lakeside circuit with benches and drinking fountains. Lovely at sunset.", "meta": { "route_distance": "2.4 km", "route_duration": "30 min", "route_difficulty": "Easy", "route_lat": "51.461", "route_lng": "0.069" } },
+    { "title": "Bexleyheath Broadway Stroll", "content": "Short pavement stroll along the Broadway. Good for training and socialisation.", "meta": { "route_distance": "1.2 km", "route_duration": "15 min", "route_difficulty": "Easy", "route_lat": "51.451", "route_lng": "0.048" } },
+    { "title": "River Cray Path, Bexley", "content": "Riverside path following the Cray. Muddy after rain, beautiful in summer.", "meta": { "route_distance": "3.8 km", "route_duration": "45 min", "route_difficulty": "Moderate", "route_lat": "51.443", "route_lng": "0.055" } },
+    { "title": "Foots Cray Meadows Loop", "content": "Open meadow loop by the Cray. Wide open space for recall practice.", "meta": { "route_distance": "2.8 km", "route_duration": "34 min", "route_difficulty": "Easy", "route_lat": "51.440", "route_lng": "0.068" } },
+    { "title": "Bursted Wood Trail", "content": "Shaded woodland trail in Barnehurst. Cool on hot days, busy with squirrels.", "meta": { "route_distance": "2.2 km", "route_duration": "28 min", "route_difficulty": "Moderate", "route_lat": "51.450", "route_lng": "0.030" } },
+    { "title": "Franks Park Loop", "content": "Friendly neighbourhood loop in Abbey Wood with a small enclosed play area.", "meta": { "route_distance": "1.9 km", "route_duration": "24 min", "route_difficulty": "Easy", "route_lat": "51.490", "route_lng": "0.130" } }
   ]
 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * Pawstride — custom-post-types.php
- * Dog walker profiles and walking routes.
+ * Dog walker profiles, dog profiles and walking routes.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -30,5 +30,16 @@ function pawstride_register_post_types() {
 		'show_in_rest' => true,
 		'menu_icon'  => 'dashicons-map-marker',
 		'rewrite'    => array( 'slug' => 'routes' ),
+	) );
+
+	// Dogs (demo profiles linked to a walker via the dog_walker meta field).
+	register_post_type( 'dog', array(
+		'label'      => __( 'Dogs', 'pawstride' ),
+		'public'     => true,
+		'has_archive' => true,
+		'supports'   => array( 'title', 'editor', 'thumbnail', 'custom-fields' ),
+		'show_in_rest' => true,
+		'menu_icon'  => 'dashicons-paw',
+		'rewrite'    => array( 'slug' => 'dogs' ),
 	) );
 }
