@@ -1,18 +1,12 @@
 <?php
 /**
- * Pawstride — page-microsite.php
- * Full-width microsite page template.
+ * Pawstride — templates/page-microsite.php
+ *
+ * Back-compat shim. The canonical microsite template lives at the
+ * theme root (page-microsite.php) so WordPress's template picker
+ * and is_page_template() find it reliably.
+ *
+ * @package Pawstride
  */
 
-get_header(); ?>
-
-<main class="site-main paw-microsite" id="primary" role="main">
-	<?php
-	while ( have_posts() ) :
-		the_post();
-		the_content();
-	endwhile;
-	?>
-</main>
-
-<?php get_footer(); ?>
+require get_template_directory() . '/page-microsite.php';
