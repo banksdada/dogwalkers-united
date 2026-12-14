@@ -24,7 +24,7 @@ function pawstride_register_blocks() {
 
 	foreach ( $blocks as $block ) {
 		register_block_type( $block, array(
-			'render_callback' => 'pawstride_render_' . str_replace( '/', '_', $block ),
+			'render_callback' => 'pawstride_render_' . str_replace( array( '/', '-' ), '_', $block ),
 		) );
 	}
 }

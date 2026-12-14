@@ -48,10 +48,11 @@ function pawstride_customizer( $wp_customize ) {
 		'default'           => '#b45309',
 		'sanitize_callback' => 'sanitize_hex_color',
 	) );
-	$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'pawstride_accent_color', array(
+	$wp_customize->add_control( 'pawstride_accent_color', array(
+		'type'    => 'color',
 		'label'   => __( 'Accent colour', 'pawstride' ),
 		'section' => 'pawstride_brand',
-	) ) );
+	) );
 
 	$wp_customize->add_setting( 'pawstride_map_tiles', array(
 		'default'           => 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
