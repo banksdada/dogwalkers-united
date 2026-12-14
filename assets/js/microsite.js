@@ -40,6 +40,63 @@
 		});
 	}
 
+	// Join form (demo): validate, celebrate, prepare an email with the details.
+	var joinForm = document.getElementById('paw-join-form');
+	if (joinForm) {
+		joinForm.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (!joinForm.checkValidity()) { joinForm.reportValidity(); return; }
+			var fd = new FormData(joinForm);
+			var mailto = document.getElementById('paw-join-mailto');
+			if (mailto) {
+				var subject = encodeURIComponent('Pawstride walker application - ' + (fd.get('name') || ''));
+				var body = encodeURIComponent([
+					'Name: ' + (fd.get('name') || ''),
+					'Email: ' + (fd.get('email') || ''),
+					'Phone: ' + (fd.get('phone') || '-'),
+					'Experience: ' + (fd.get('experience') || ''),
+					'',
+					'Message:',
+					(fd.get('message') || '')
+				].join('\n'));
+				mailto.href = 'mailto:hello@pawstride.example?subject=' + subject + '&body=' + body;
+			}
+			joinForm.hidden = true;
+			var success = document.getElementById('paw-join-success');
+			if (success) { success.hidden = false; }
+			launchConfetti();
+		});
+	}
+	function launchConfetti() {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+		var canvas = document.createElement('canvas');
+		canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999';
+		document.body.appendChild(canvas);
+		var ctx = canvas.getContext('2d');
+		canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+		var colors = ['#b45309', '#f59e0b', '#faf7f2', '#e7e0d4'];
+		var pieces = [];
+		for (var i = 0; i < 120; i++) {
+			pieces.push({
+				x: canvas.width / 2, y: canvas.height / 2,
+				vx: (Math.random() - 0.5) * 20, vy: (Math.random() - 0.5) * 20 - 10,
+				color: colors[Math.floor(Math.random() * colors.length)],
+				size: Math.random() * 8 + 4, rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 10
+			});
+		}
+		(function draw() {
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			var alive = false;
+			pieces.forEach(function (p) {
+				p.x += p.vx; p.y += p.vy; p.vy += 0.5; p.rot += p.vrot;
+				if (p.y < canvas.height) { alive = true; }
+				ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+				ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size); ctx.restore();
+			});
+			if (alive) { requestAnimationFrame(draw); } else { canvas.remove(); }
+		})();
+	}
+
 	// Interactive walking-route map (Leaflet, self-hosted; markers from Walking Routes posts)
 	var mapEl = document.getElementById('paw-map');
 	if (mapEl && window.L) {

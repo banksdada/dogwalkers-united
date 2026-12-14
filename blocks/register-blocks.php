@@ -156,11 +156,52 @@ function pawstride_render_pawstride_cartoon_illustrations( $attributes ) {
 function pawstride_render_pawstride_join_cta( $attributes ) {
 	ob_start(); ?>
 	<section class="paw-section paw-join" id="join">
-		<div class="paw-container" style="max-width:760px;text-align:center;">
-			<p class="paw-eyebrow">Join Pawstride</p>
-			<h2 class="paw-title paw-title--serif" style="font-size:clamp(1.8rem,3vw,2.8rem);color:#faf7f2;">Become a dog walker</h2>
-			<p class="paw-subtitle" style="margin:1rem auto 2rem;">Love dogs and the outdoors? Join our vetted walker team, pick up walks near you and get paid to explore.</p>
-			<a class="paw-btn paw-btn--gold" href="mailto:hello@pawstride.example"><?php esc_html_e( 'Email us to apply', 'pawstride' ); ?></a>
+		<div class="paw-container">
+			<div class="paw-join__grid">
+				<div class="paw-join__media" aria-hidden="true">
+					<img class="paw-join__img paw-join__img--1" src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=800&amp;q=80" alt="" loading="lazy">
+					<img class="paw-join__img paw-join__img--2" src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?w=800&amp;q=80" alt="" loading="lazy">
+					<img class="paw-join__img paw-join__img--3" src="https://images.unsplash.com/photo-1558788353-f76d92427f16?w=800&amp;q=80" alt="" loading="lazy">
+				</div>
+				<div class="paw-join__card">
+					<p class="paw-eyebrow">Join Pawstride</p>
+					<h2 class="paw-title paw-title--serif" style="font-size:clamp(1.8rem,3vw,2.6rem);">Become a dog walker</h2>
+					<p class="paw-subtitle" style="margin:0.75rem 0 1.5rem;">Love dogs and the outdoors? Join our vetted walker team, pick up walks near you and get paid to explore.</p>
+					<form id="paw-join-form" class="paw-join__form" method="post">
+						<div class="paw-join__field">
+							<label for="paw-join-name"><?php esc_html_e( 'Full name', 'pawstride' ); ?></label>
+							<input id="paw-join-name" name="name" type="text" required autocomplete="name">
+						</div>
+						<div class="paw-join__field">
+							<label for="paw-join-email"><?php esc_html_e( 'Email address', 'pawstride' ); ?></label>
+							<input id="paw-join-email" name="email" type="email" required autocomplete="email">
+						</div>
+						<div class="paw-join__field">
+							<label for="paw-join-phone"><?php esc_html_e( 'Phone (optional)', 'pawstride' ); ?></label>
+							<input id="paw-join-phone" name="phone" type="tel" autocomplete="tel">
+						</div>
+						<div class="paw-join__field">
+							<label for="paw-join-experience"><?php esc_html_e( 'Experience with dogs', 'pawstride' ); ?></label>
+							<select id="paw-join-experience" name="experience">
+								<option><?php esc_html_e( 'No experience yet', 'pawstride' ); ?></option>
+								<option><?php esc_html_e( 'Own dogs', 'pawstride' ); ?></option>
+								<option><?php esc_html_e( 'Professional experience', 'pawstride' ); ?></option>
+							</select>
+						</div>
+						<div class="paw-join__field">
+							<label for="paw-join-message"><?php esc_html_e( 'Message', 'pawstride' ); ?></label>
+							<textarea id="paw-join-message" name="message" rows="4" placeholder="<?php esc_attr_e( 'Tell us about you and the dogs you love walking…', 'pawstride' ); ?>"></textarea>
+						</div>
+						<button class="paw-btn paw-btn--gold" type="submit"><?php esc_html_e( 'Apply to join', 'pawstride' ); ?></button>
+						<p class="paw-join__note"><?php esc_html_e( 'Demo form — submitting prepares an email with your details.', 'pawstride' ); ?></p>
+					</form>
+					<div id="paw-join-success" class="paw-join__success" hidden>
+						<h3><?php esc_html_e( 'Thank you!', 'pawstride' ); ?></h3>
+						<p><?php esc_html_e( 'Your application is ready to send. Tap below to open it in your email app.', 'pawstride' ); ?></p>
+						<a id="paw-join-mailto" class="paw-btn paw-btn--gold" href="mailto:hello@pawstride.example"><?php esc_html_e( 'Send application by email', 'pawstride' ); ?></a>
+					</div>
+				</div>
+			</div>
 		</div>
 	</section>
 	<?php return ob_get_clean();
